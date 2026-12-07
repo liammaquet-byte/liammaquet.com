@@ -1,0 +1,154 @@
+{
+  "set": [
+    {
+      "academicYear": "2021",
+      "module": "PN4025",
+      "responses": 25,
+      "scale": 5,
+      "metrics": {
+        "effectiveness": 4.92,
+        "preparation": 5.0,
+        "enthusiasm": 4.92,
+        "communication": 4.88,
+        "engagement": 4.83,
+        "learningTechnology": 4.92,
+        "helpfulness": 5.0
+      }
+    },
+    {
+      "academicYear": "2022",
+      "module": "PN4025",
+      "responses": 27,
+      "scale": 5,
+      "metrics": {
+        "effectiveness": 4.88,
+        "preparation": 4.96,
+        "enthusiasm": 4.96,
+        "communication": 4.88,
+        "engagement": 4.88,
+        "learningTechnology": 4.88,
+        "helpfulness": 4.83
+      }
+    },
+    {
+      "academicYear": "2026/27",
+      "semester": "Semester 1",
+      "module": "PN4025",
+      "responses": 26,
+      "participants": 113,
+      "scale": 6,
+      "globalIndex": 5.5,
+      "effectivenessHigh": 25,
+      "metrics": {
+        "effectiveness": 5.4,
+        "communication": 5.4,
+        "preparation": 5.6,
+        "approachability": 5.7
+      }
+    },
+    {
+      "academicYear": "2026/27",
+      "semester": "Semester 1",
+      "module": "PN4063",
+      "responses": 18,
+      "participants": 66,
+      "scale": 6,
+      "globalIndex": 5.8,
+      "effectivenessHigh": 18,
+      "metrics": {
+        "effectiveness": 5.8,
+        "communication": 5.8,
+        "preparation": 5.8,
+        "approachability": 5.7
+      }
+    }
+  ],
+  "trustEm": [
+    {
+      "academicYear": "2025/26",
+      "semester": "Semester 1",
+      "module": "PN4063",
+      "title": "Classroom Practice in Technology Education (Engineering, Technology and Graphics)",
+      "responses": 15,
+      "scale": 6,
+      "globalIndex": 5.2,
+      "indicators": {
+        "General": 5.5,
+        "Learning Environment and Resources": 4.9,
+        "Student Engagement": 5.1,
+        "Overall": 5.2
+      },
+      "quotes": [
+        "Structure was very good",
+        "the demo gave great teaching experince and same with designing the student project"
+      ]
+    },
+    {
+      "academicYear": "2025/26",
+      "semester": "Semester 1",
+      "module": "PN4025",
+      "title": "Design and Communication Graphics 4",
+      "responses": 27,
+      "scale": 6,
+      "globalIndex": 5.2,
+      "indicators": {
+        "General": 5.3,
+        "Learning Environment and Resources": 5.1,
+        "Student Engagement": 5.2,
+        "Overall": 5.1
+      },
+      "quotes": [
+        "Lectures were engaging and helpful as we cover the topics for the labs in the following week.",
+        "The overall teaching part went well, understanding the topics was made easy.",
+        "the lecture content corresponded with the lab content well and there was always help offered.",
+        "the lectures were very good, the brain teaser was a nice way of brining content home, the video resources were excellent and nice to have going forth."
+      ]
+    },
+    {
+      "academicYear": "2026/27",
+      "semester": "Semester 1",
+      "module": "PN4025",
+      "title": "Design and Communication Graphics 4",
+      "responses": 28,
+      "participants": 113,
+      "scale": 6,
+      "globalIndex": 5.2,
+      "relevanceHigh": 27,
+      "indicators": {
+        "General": 5.2,
+        "Learning Environment and Resources": 5.3,
+        "Student Engagement": 5.3,
+        "Overall": 5.1
+      },
+      "metrics": {
+        "Module relevance": 5.6,
+        "Perceived learning": 5.2,
+        "Overall satisfaction": 5.0,
+        "Effective use of Brightspace": 5.4
+      }
+    },
+    {
+      "academicYear": "2026/27",
+      "semester": "Semester 1",
+      "module": "PN4063",
+      "title": "Classroom Practice in Technology Education (Engineering, Technology and Graphics)",
+      "responses": 26,
+      "participants": 66,
+      "scale": 6,
+      "globalIndex": 5.4,
+      "relevanceHigh": 25,
+      "indicators": {
+        "General": 5.4,
+        "Learning Environment and Resources": 5.3,
+        "Student Engagement": 5.6,
+        "Overall": 5.3
+      },
+      "metrics": {
+        "Module relevance": 5.7,
+        "Perceived learning": 5.3,
+        "Overall satisfaction": 5.2,
+        "Effective use of Brightspace": 5.3
+      }
+    }
+  ]
+}

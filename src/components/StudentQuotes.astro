@@ -1,0 +1,47 @@
+---
+import quotes from '../data/student-quotes.json';
+interface Props { kind: 'SET' | 'EM' }
+const { kind } = Astro.props;
+const items = quotes.filter(q => q.kind === kind);
+const featured = items.find(q => q.featured) ?? items[0];
+const others = items.filter(q => q !== featured);
+const source = (q: typeof items[number]) => `Anonymous student · ${q.module} · ${q.academicYear} · ${q.kind === 'SET' ? 'TRUST-SET' : 'TRUST-EM'}`;
+---
+<section class="student-voice quote-collection" aria-label={kind === 'SET' ? 'Selected teaching feedback' : 'Selected module feedback'}>
+  <h3>Hear what students have to say</h3>
+  <p class="muted">Selected anonymous {kind === 'SET' ? 'teaching' : 'module'} feedback. Hover, tap or use your keyboard to explore.</p>
+  {featured && <blockquote class="card student-quote featured-quote"><p>“{featured.quote}”</p><footer>{source(featured)}</footer></blockquote>}
+  <div class="quote-bubbles">
+    {others.map(item => <details class="quote-bubble">
+      <summary>
+        <svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true"><path d="M12 3h40a9 9 0 0 1 9 9v17a9 9 0 0 1-9 9H24L12 45l2-7h-2a9 9 0 0 1-9-9V12a9 9 0 0 1 9-9Z" fill="#faf6f0" stroke="#C49A6C" stroke-width="1.5"/><g fill="#a57a4e"><circle cx="22" cy="21" r="2.5"/><circle cx="32" cy="21" r="2.5"/><circle cx="42" cy="21" r="2.5"/></g></svg>
+        <span>{item.theme}</span>
+      </summary>
+      <blockquote class="card student-quote bubble-content"><p>“{item.quote}”</p><footer>{source(item)}</footer></blockquote>
+    </details>)}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.quote-bubble').forEach(detail => {
+    const summary = detail.querySelector('summary');
+    if (!summary) return;
+    let pinned = false;
+    detail.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') detail.open = true;
+    });
+    detail.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse' && !pinned && !detail.contains(document.activeElement)) detail.open = false;
+    });
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      pinned = !pinned;
+      detail.open = pinned;
+    });
+    detail.addEventListener('focusout', event => {
+      if (!pinned && !detail.contains(event.relatedTarget as Node | null)) detail.open = false;
+    });
+    detail.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { pinned = false; detail.open = false; summary.focus(); }
+    });
+  });
+</script>

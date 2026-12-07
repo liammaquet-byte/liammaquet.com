@@ -81,6 +81,12 @@
 @media(max-width:820px){.trust-modules,.student-quote-grid{grid-template-columns:1fr}.trust-summary{grid-template-columns:1fr}.trust-summary>div{border-right:0;border-bottom:1px solid var(--line);padding:14px 8px}.trust-summary>div:last-child{border-bottom:0}.cv-pdf-shell iframe{height:76vh;min-height:620px}}
 @media(max-width:560px){.indicator-list{grid-template-columns:1fr}.cv-pdf-shell iframe{height:72vh;min-height:520px}.lesson-figure{border-radius:10px}}
 
-/* Temporary Graphics-only public navigation */
-.graphics-only-header{position:absolute}.graphics-only-nav{display:flex!important}.graphics-only-footer{align-items:center}
-@media(max-width:820px){.graphics-only-nav{display:flex!important;position:static;margin-left:auto;background:transparent;border:0;border-radius:0;padding:0;flex-direction:row;align-items:center}.graphics-only-nav a{font-size:12px}}
+/* v10 evaluation history and student voice */
+.evaluation-cards{margin-top:24px}.evaluation-history{margin-top:20px}.evaluation-history>summary{cursor:pointer;font-weight:650;color:var(--ink)}.evaluation-history[open]>summary{margin-bottom:18px}.evaluation-note{font-size:13px;margin-top:24px}
+.quote-collection{margin-top:34px}.quote-collection h3{font-size:22px;margin-bottom:4px}.quote-collection>.muted{margin-top:0;font-size:14px}.featured-quote{margin:18px 0 22px}.quote-bubbles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.quote-bubble{position:relative;min-width:0}.quote-bubble summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:110px;text-align:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:13px;font-weight:600;list-style:none;transition:box-shadow .15s,border-color .15s}.quote-bubble summary::-webkit-details-marker{display:none}.quote-bubble summary:hover,.quote-bubble[open] summary{border-color:var(--gold);box-shadow:0 6px 20px #0000000c}.quote-bubble summary:focus-visible,.evaluation-history summary:focus-visible{outline:2px solid #986b3c;outline-offset:3px}.bubble-content{margin:0;padding:18px;overflow-wrap:anywhere}.bubble-content p{font-size:14px}.bubble-content footer{font-size:11px}
+@media(min-width:821px) and (hover:hover) and (pointer:fine){.quote-bubble[open]{z-index:5}.bubble-content{position:absolute;top:100%;left:0;right:0;box-shadow:0 12px 30px #00000024}}
+@media(max-width:820px){.quote-bubbles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.quote-bubbles{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.quote-bubble summary{transition:none}}
+
+.evaluation-themes{margin-top:24px;border-top:3px solid var(--gold)}.evaluation-themes h3{margin-top:0}.evaluation-themes .teaching-grid{gap:16px 24px}.evaluation-themes p{margin:5px 0 0;font-size:14px}

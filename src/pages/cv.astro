@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 const base = import.meta.env.BASE_URL;
 const cvUrl = `${base}downloads/Liam-Maquet-CV.pdf`;
-const pages = [1,2,3];
 ---
 <BaseLayout active="Curriculum Vitae" title="Curriculum Vitae">
   <Hero title="Curriculum Vitae" subtitle="Academic experience, education and professional practice" />
@@ -11,13 +10,17 @@ const pages = [1,2,3];
     <div class="page-intro card">
       <div>
         <p class="eyebrow">Curriculum Vitae</p>
-        <h2>Full academic & professional CV</h2>
-        <p class="muted">The CV is displayed below in a responsive page view that works consistently across desktop, tablet and mobile.</p>
+        <h2>Full academic &amp; professional CV</h2>
       </div>
       <a class="button-dark" href={cvUrl} target="_blank" rel="noopener">View full CV ↗</a>
     </div>
-    <div class="cv-document" aria-label="Liam Maquet curriculum vitae">
-      {pages.map((page) => <img src={`${base}assets/cv-pages/cv-${page}.jpg`} alt={`Curriculum Vitae — page ${page}`} loading={page === 1 ? 'eager' : 'lazy'} />)}
+    <div class="pdf-shell cv-pdf-shell">
+      <iframe
+        src={`${cvUrl}#view=FitH`}
+        title="Liam Maquet curriculum vitae"
+        loading="eager"
+      ></iframe>
+      <p class="pdf-fallback">If the embedded CV does not display in your browser, <a href={cvUrl} target="_blank" rel="noopener">open the full CV</a>.</p>
     </div>
   </section>
 </BaseLayout>

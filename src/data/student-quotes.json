@@ -1,0 +1,122 @@
+[
+  {
+    "kind": "SET",
+    "module": "PN4025",
+    "academicYear": "2026/27",
+    "theme": "Approachability & engagement",
+    "quote": "The lectures were very engaging. Liam is very easy to approach and very understanding if you have any difficulties.",
+    "featured": true
+  },
+  {
+    "kind": "SET",
+    "module": "PN4025",
+    "academicYear": "2026/27",
+    "theme": "Commitment to learning",
+    "quote": "Very clear expectations for the module from the module leader, clearly cares about the module and the students given the amount of time spent making resources, examples and videos explaining tasks and concepts. Labs very effective for my learning.",
+    "featured": false
+  },
+  {
+    "kind": "SET",
+    "module": "PN4063",
+    "academicYear": "2026/27",
+    "theme": "Individual support",
+    "quote": "Liam was great to find problems in my design project and was able to help solve them.",
+    "featured": false
+  },
+  {
+    "kind": "SET",
+    "module": "PN4025",
+    "academicYear": "2026/27",
+    "theme": "Clarity of explanation",
+    "quote": "Knowledgeable and can explain the topics simply",
+    "featured": false
+  },
+  {
+    "kind": "SET",
+    "module": "PN4025",
+    "academicYear": "2026/27",
+    "theme": "Learning resources",
+    "quote": "Lectures provided good information that lead into the lab content. the use of walkthrough solutions was very helpful too",
+    "featured": false
+  },
+  {
+    "kind": "EM",
+    "module": "PN4063",
+    "academicYear": "2026/27",
+    "theme": "Professional relevance",
+    "quote": "The lectures were really engaging and useful. The labs also gave us a chance to stay practical for school placement.",
+    "featured": true
+  },
+  {
+    "kind": "EM",
+    "module": "PN4025",
+    "academicYear": "2026/27",
+    "theme": "Practical learning",
+    "quote": "I think the labs were very effective on giving a good overall teaching on the topic each week, I left the labs each week feeling that I had learned something.",
+    "featured": false
+  },
+  {
+    "kind": "EM",
+    "module": "PN4063",
+    "academicYear": "2026/27",
+    "theme": "Design thinking",
+    "quote": "The projects were great for iterative thinking",
+    "featured": false
+  },
+  {
+    "kind": "EM",
+    "module": "PN4025",
+    "academicYear": "2026/27",
+    "theme": "Independent learning",
+    "quote": "Extremely helpful, support always available, video resources and samples of work were always made available when needed to aid us.",
+    "featured": false
+  },
+  {
+    "kind": "EM",
+    "module": "PN4063",
+    "academicYear": "2025/26",
+    "theme": "Organisation",
+    "quote": "Structure was very good",
+    "featured": false
+  },
+  {
+    "kind": "EM",
+    "module": "PN4063",
+    "academicYear": "2025/26",
+    "theme": "Teaching practice",
+    "quote": "the demo gave great teaching experince and same with designing the student project",
+    "featured": false
+  },
+  {
+    "kind": "EM",
+    "module": "PN4025",
+    "academicYear": "2025/26",
+    "theme": "Engaging lectures",
+    "quote": "Lectures were engaging and helpful as we cover the topics for the labs in the following week.",
+    "featured": false
+  },
+  {
+    "kind": "EM",
+    "module": "PN4025",
+    "academicYear": "2025/26",
+    "theme": "Clarity of teaching",
+    "quote": "The overall teaching part went well, understanding the topics was made easy.",
+    "featured": false
+  },
+  {
+    "kind": "EM",
+    "module": "PN4025",
+    "academicYear": "2025/26",
+    "theme": "Lecture and lab alignment",
+    "quote": "the lecture content corresponded with the lab content well and there was always help offered.",
+    "featured": false
+  },
+  {
+    "kind": "EM",
+    "module": "PN4025",
+    "academicYear": "2025/26",
+    "theme": "Learning resources",
+    "quote": "the lectures were very good, the brain teaser was a nice way of brining content home, the video resources were excellent and nice to have going forth.",
+    "featured": false
+  }
+]

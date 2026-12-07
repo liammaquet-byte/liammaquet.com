@@ -1,47 +1,137 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import evaluations from '../data/teaching-evaluations.json';
+
+import StudentQuotes from '../components/StudentQuotes.astro';
+
+type Evaluation = {academicYear:string; semester?:string; module:string; responses:number; participants?:number; scale:number; globalIndex?:number; effectivenessHigh?:number; relevanceHigh?:number; metrics?:Record<string,number>; indicators?:Record<string,number>; title?:string};
+const set = evaluations.set as Evaluation[];
+const trust = evaluations.trustEm as Evaluation[];
+const latestYear = (items: Evaluation[]) => items.map(i => i.academicYear).sort().at(-1);
+const year = latestYear(set);
+const moduleYear = latestYear(trust);
+const latest = set.filter(i => i.academicYear === year);
+const latestModules = trust.filter(i => i.academicYear === moduleYear);
+const total = (items: Evaluation[]) => items.reduce((sum,i) => sum+i.responses,0);
+const percent = (items: Evaluation[], key: 'effectivenessHigh'|'relevanceHigh') => {
+  const valid = items.filter(i => i.scale === 6 && typeof i[key] === 'number');
+  return total(valid) ? `${(100*valid.reduce((sum,i)=>sum+(i[key] ?? 0),0)/total(valid)).toFixed(1)}%` : '—';
+};
+const labels: Record<string,string> = {effectiveness:'Teaching effectiveness',communication:'Communication and explanation',preparation:'Preparation',approachability:'Approachability and availability',enthusiasm:'Enthusiasm',engagement:'Engagement',learningTechnology:'Learning technology',helpfulness:'Helpfulness'};
+const historical = set.filter(i=>i.academicYear!==year).sort((a,b)=>b.academicYear.localeCompare(a.academicYear));
+const olderModules = trust.filter(i=>i.academicYear!==moduleYear).sort((a,b)=>b.academicYear.localeCompare(a.academicYear));
+const rate = (i:Evaluation) => i.participants ? ` · ${(100*i.responses/i.participants).toFixed(1)}% response rate` : '';
+const approach = latest.filter(i=>i.scale===6 && typeof i.metrics?.approachability==='number');
+const approachMean = total(approach) ? (approach.reduce((sum,i)=>sum+(i.metrics?.approachability ?? 0)*i.responses,0)/total(approach)).toFixed(1)+'/6' : '—';
+
 ---
 <BaseLayout active="Teaching" title="Teaching">
-  <Hero title="Teaching" />
+  <Hero title="Teaching" subtitle="Teaching practice, professional learning and student feedback" />
   <section class="container">
-    <h2 class="section-title">Third Level Teaching Experience</h2>
-    <div class="teaching-grid">
-      <article class="card teaching-card"><h3>Assistant Professor · 2025–present</h3><p>University of Limerick. Leads modules in design and communication graphics, technology-education pedagogies, and health and safety; develops formative and summative assessment; Course Director and course-board chair for LM095.</p></article>
-      <article class="card teaching-card"><h3>University Teacher · 2023–2025</h3><p>University of Limerick. Led modules in subject pedagogics and health and safety, managed assessment, and continuously developed course modules.</p></article>
-      <article class="card teaching-card"><h3>Teaching Assistant · 2021–2023</h3><p>University of Limerick. Taught design and communication graphics and technology-education pedagogies, managed assessment, represented teaching assistants on the course board, and contributed to module development.</p></article>
-      <article class="card teaching-card"><h3>Second-level teaching</h3><p>St Columba’s Comprehensive School (2020–2021) and Rosses Community School (2019): Engineering, Technology and Graphics, workshop management, computer science/3D-printing support, and TY VEX robotics.</p></article>
+    <div class="research-profile-grid teaching-profile-grid">
+      <article class="card research-intro">
+        <p class="eyebrow">Teaching profile</p>
+        <h2>Technology education</h2>
+        <p>My teaching spans design and communication graphics, engineering and technology education, subject pedagogies, assessment, and professional learning for teachers.</p>
+      </article>
+      <aside class="card profile-links teaching-summary">
+        <strong>Current role</strong>
+        <span>Assistant Professor</span>
+        <span>University of Limerick</span>
+        <span>Course Director · LM095</span>
+      </aside>
     </div>
 
-    <h2 class="section-title" style="margin-top:60px">CPD Delivery Experience</h2>
-    <div class="teaching-grid">
-      <article class="card teaching-card"><h3>PDST</h3><p>Developed and delivered professional learning in spatial learning with collaborators from Technological University Dublin and the University of Cincinnati, including teacher training at TUS Athlone.</p></article>
-      <article class="card teaching-card"><h3>Oide</h3><p>Developed and delivered spatial-learning CPD in Athlone, Dublin and online; supported teachers during implementation and created an asynchronous training site.</p></article>
-    </div>
+    <section class="teaching-section">
+      <div class="year-heading activity-heading"><span>Third Level Teaching Experience</span><div></div></div>
+      <div class="teaching-grid">
+        <article class="card teaching-card"><p class="eyebrow">2025–present</p><h3>Assistant Professor</h3><p>University of Limerick. Leads modules in design and communication graphics, technology-education pedagogies, and health and safety; develops formative and summative assessment; Course Director and course-board chair for LM095.</p></article>
+        <article class="card teaching-card"><p class="eyebrow">2023–2025</p><h3>University Teacher</h3><p>University of Limerick. Led modules in subject pedagogics and health and safety, managed assessment, and continuously developed course modules.</p></article>
+        <article class="card teaching-card"><p class="eyebrow">2021–2023</p><h3>Teaching Assistant</h3><p>University of Limerick. Taught design and communication graphics and technology-education pedagogies, managed assessment, represented teaching assistants on the course board, and contributed to module development.</p></article>
+        <article class="card teaching-card"><p class="eyebrow">2019–2021</p><h3>Second-level teaching</h3><p>St Columba’s Comprehensive School (2020–2021) and Rosses Community School (2019): Engineering, Technology and Graphics, workshop management, computer science/3D-printing support, and TY VEX robotics.</p></article>
+      </div>
+    </section>
 
-    <h2 class="section-title" style="margin-top:60px">Professional learning & certificates</h2>
-    <div class="teaching-grid">
-      <article class="card certificate"><h3>Developing Spatial Skills initiative</h3><p>PDST confirmation of attendance for development of professional-development days and teaching/learning resources (Aug–Sep 2022).</p></article>
-      <article class="card certificate"><h3>Computational Thinking for Every Educator</h3><p>International Society for Technology in Education (ISTE), 15 hours, completed 24 April 2020.</p></article>
-      <article class="card certificate"><h3>Research Integrity: Core</h3><p>Oxford University Press / Epigeum, completed 30 December 2021 with an overall score of 87%.</p></article>
-      <article class="card certificate"><h3>Inclusion of Learners with Special Educational Needs</h3><p>Hibernia College CPD course, Spring 2021.</p></article>
-    </div>
+    <section class="teaching-section">
+      <div class="year-heading activity-heading"><span>CPD Delivery Experience</span><div></div></div>
+      <div class="teaching-grid">
+        <article class="card teaching-card"><h3>PDST</h3><p>Developed and delivered professional learning in spatial learning with collaborators from Technological University Dublin and the University of Cincinnati, including teacher training at TUS Athlone.</p></article>
+        <article class="card teaching-card"><h3>Oide</h3><p>Developed and delivered spatial-learning CPD in Athlone, Dublin and online; supported teachers during implementation and created an asynchronous training site.</p></article>
+      </div>
+    </section>
 
-    <h2 class="section-title" style="margin-top:60px">Student Evaluation of Teaching</h2>
-    <p class="lead">Across the supplied 2021 and 2022 PN4025 evaluations, students rated teaching effectiveness, preparation, enthusiasm, communication, engagement, use of learning technology, and helpfulness very highly.</p>
-    <div class="feedback-grid">
-      <div class="metric"><span>Effectiveness</span><strong>4.90/5</strong><small>mean of 4.92 & 4.88</small></div>
-      <div class="metric"><span>Preparation</span><strong>4.98/5</strong><small>mean of 5.00 & 4.96</small></div>
-      <div class="metric"><span>Enthusiasm</span><strong>4.94/5</strong><small>mean of 4.92 & 4.96</small></div>
-      <div class="metric"><span>Helpfulness</span><strong>4.92/5</strong><small>mean of 5.00 & 4.83</small></div>
-    </div>
-    <h3 class="gold" style="margin-top:35px">Anonymized feedback themes</h3>
-    <div class="quote-grid">
-      <p class="quote">Students repeatedly described explanations as clear, structured and easy to follow, particularly for difficult graphics and SolidWorks concepts.</p>
-      <p class="quote">Feedback highlighted approachability, responsiveness and a willingness to provide additional help when students encountered difficulties.</p>
-      <p class="quote">Students valued the use of videos, notes, textbooks and online resources, especially when these helped connect 2D graphics with digital modelling.</p>
-      <p class="quote">Module-level feedback also identified areas for refinement, including workload, access to suitable computers and a desire for additional worked examples and online drawing-lab support.</p>
-    </div>
-    <p class="muted">Only summarized and anonymized findings are published here; the original SET reports and certificate PDFs are intentionally excluded from the public site.</p>
+    <section class="teaching-section">
+      <div class="year-heading activity-heading"><span>Professional learning &amp; certificates</span><div></div></div>
+      <div class="teaching-grid">
+        <article class="card certificate"><h3>Developing Spatial Skills initiative</h3><p>PDST confirmation of attendance for development of professional-development days and teaching/learning resources (Aug–Sep 2022).</p></article>
+        <article class="card certificate"><h3>Computational Thinking for Every Educator</h3><p>International Society for Technology in Education (ISTE), 15 hours, completed 24 April 2020.</p></article>
+        <article class="card certificate"><h3>Research Integrity: Core</h3><p>Oxford University Press / Epigeum, completed 30 December 2021 with an overall score of 87%.</p></article>
+        <article class="card certificate"><h3>Inclusion of Learners with Special Educational Needs</h3><p>Hibernia College CPD course, Spring 2021.</p></article>
+      </div>
+    </section>
+
+    <section class="teaching-section evaluation-section">
+      <div class="year-heading activity-heading"><span>Student Evaluation of Teaching</span><div></div></div>
+      <p class="lead">Student evaluations highlight strengths in teaching effectiveness, preparation, clarity of communication and approachability. The latest lecturer-focused evaluations are shown below, alongside earlier results.</p>
+      <div class="feedback-grid">
+        <div class="metric"><span>Teaching effectiveness</span><strong>{percent(latest,'effectivenessHigh')}</strong><small>Rated 5 or 6 · {year}</small></div>
+        <div class="metric"><span>Approachability</span><strong>{approachMean}</strong><small>Response-weighted mean · {year}</small></div>
+        <div class="metric"><span>Teaching responses</span><strong>{total(latest)}</strong><small>{year}</small></div>
+        <div class="metric"><span>Total responses to date</span><strong>{total(set)}</strong><small>Across all teaching evaluations</small></div>
+      </div>
+      <div class="trust-modules evaluation-cards">
+        {latest.map(item => <article class="card trust-module">
+          <p class="eyebrow">{item.academicYear} · {item.semester}</p>
+          <h3>{item.module}</h3>
+          <p class="muted">{item.responses} responses{rate(item)}{item.globalIndex !== undefined && ` · Global Index ${item.globalIndex.toFixed(1)}/${item.scale}`}</p>
+          <div class="indicator-list">{Object.entries(item.metrics ?? {}).map(([key,value]) => <span><b>{labels[key] ?? key}</b><strong>{value.toFixed(1)}/{item.scale}</strong></span>)}</div>
+        </article>)}
+      </div>
+      {historical.length > 0 && <details class="card evaluation-history"><summary>Earlier teaching evaluation results</summary>
+        <p class="muted">Earlier evaluations used a five-point scale. Results are retained on their original scales.</p>
+        <div class="trust-modules">{historical.map(item => <article class="card trust-module">
+          <p class="eyebrow">{item.academicYear}</p><h3>{item.module}</h3><p class="muted">{item.responses} responses</p>
+          <div class="indicator-list">{Object.entries(item.metrics ?? {}).map(([key,value]) => <span><b>{labels[key] ?? key}</b><strong>{value.toFixed(2)}/{item.scale}</strong></span>)}</div>
+        </article>)}</div>
+      </details>}
+      <article class="card evaluation-themes">
+        <h3>Recurring strengths in teaching practice</h3>
+        <div class="teaching-grid">
+          <div><strong>Clarity and preparation</strong><p>Clear explanations of technical concepts, structured activities and well-prepared resources.</p></div>
+          <div><strong>Approachability and support</strong><p>Individual guidance, accessible assistance and support with design projects.</p></div>
+          <div><strong>Engagement and learning resources</strong><p>Engaging lectures, worked solutions, videos and supplementary learning materials.</p></div>
+          <div><strong>Practical learning</strong><p>Connections between lectures, laboratory work and the application of knowledge in technology education.</p></div>
+        </div>
+      </article>
+      <StudentQuotes kind="SET" />
+    </section>
+
+    <section class="teaching-section evaluation-section">
+      <div class="year-heading activity-heading"><span>Module Evaluation · TRUST-EM</span><div></div></div>
+      <p class="lead">Module evaluations provide a broader perspective on learning experiences, resources, organisation and the relevance of learning to students’ future professional practice.</p>
+      <div class="trust-summary card">
+        <div><span class="eyebrow">Module relevance</span><strong>{percent(latestModules,'relevanceHigh')}</strong><small>Rated 5 or 6 · {moduleYear}</small></div>
+        <div><span class="eyebrow">Recent responses</span><strong>{total(latestModules)}</strong><small>{moduleYear}</small></div>
+        <div><span class="eyebrow">Total responses to date</span><strong>{total(trust)}</strong><small>Across all module evaluations</small></div>
+      </div>
+      <div class="trust-modules">
+        {latestModules.map(item => <article class="card trust-module">
+          <p class="eyebrow">{item.academicYear} · {item.semester}</p>
+          <h3>{item.module} · {item.title}</h3>
+          <p class="muted">{item.responses} responses{rate(item)} · Global Index {item.globalIndex?.toFixed(1)}/{item.scale}</p>
+          <div class="indicator-list">{Object.entries({...item.indicators,...item.metrics}).map(([label,value]) => <span><b>{label}</b><strong>{value.toFixed(1)}/{item.scale}</strong></span>)}</div>
+        </article>)}
+      </div>
+      {olderModules.length > 0 && <details class="card evaluation-history"><summary>Earlier module evaluation results</summary>
+        <div class="trust-modules">{olderModules.map(item => <article class="card trust-module">
+          <p class="eyebrow">{item.academicYear} · {item.semester}</p><h3>{item.module} · {item.title}</h3>
+          <p class="muted">{item.responses} responses · Global Index {item.globalIndex?.toFixed(1)}/{item.scale}</p>
+          <div class="indicator-list">{Object.entries(item.indicators ?? {}).map(([label,value]) => <span><b>{label}</b><strong>{value.toFixed(1)}/{item.scale}</strong></span>)}</div>
+        </article>)}</div>
+      </details>}
+      <StudentQuotes kind="EM" />
+      <p class="muted evaluation-note">Evaluation response counts refer to survey submissions, not necessarily unique students. Teaching and module evaluations are reported separately.</p>
+    </section>
   </section>
 </BaseLayout>
